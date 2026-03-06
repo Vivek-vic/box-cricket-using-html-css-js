@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CricBox — Hyderabad Box Cricket</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Our stylesheet -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav>
+    <div class="logo">
+      <div class="logo-dot">🏏</div>
+      CricBox
+    </div>
+    <div class="nav-city">📍 Hyderabad, TS</div>
+  </nav>
+
+  <!-- ── HERO SECTION ── -->
+  <section class="hero">
+    <div class="hero-eyebrow">🏟️ 6 Grounds Listed</div>
+    <h1>Find your perfect<br><em>box cricket ground.</em></h1>
+    <p class="hero-sub">
+      Compare prices, check slot availability, and get directions
+      to box cricket arenas across Hyderabad.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Grounds</div>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <div class="stat-num">₹700–₹1100</div>
+        <div class="stat-label">Price range / hr</div>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Areas covered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FILTER CONTROLS ── -->
+  <div class="controls-wrap">
+    <div class="controls">
+
+      <!-- Search box -->
+      <div class="search-wrap">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by name or area…"
+          oninput="renderCards()"
+        />
+      </div>
+
+      <!-- Area dropdown -->
+      <select id="areaFilter" onchange="renderCards()">
+        <option value="">All Areas</option>
+        <option value="Madhapur">Madhapur</option>
+        <option value="Gachibowli">Gachibowli</option>
+        <option value="Kompally">Kompally</option>
+        <option value="Uppal">Uppal</option>
+        <option value="Kukatpally">Kukatpally</option>
+        <option value="Miyapur">Miyapur</option>
+      </select>
+
+      <!-- Sort dropdown -->
+      <select id="sortFilter" onchange="renderCards()">
+        <option value="default">Sort by</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="name">Name A–Z</option>
+      </select>
+
+      <!-- Available Now toggle -->
+      <button class="pill-btn" id="availBtn" onclick="toggleAvail()">
+        ✅ Available Now
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ── RESULTS COUNT ── -->
+  <div class="results-bar">
+    <p class="results-label" id="resultsLabel"></p>
+  </div>
+
+  <!-- ── GROUNDS GRID ── -->
+  <!-- Cards are injected here by script.js → renderCards() -->
+  <div class="grid" id="grid"></div>
+
+  <!-- ── MODAL POPUP ── -->
+  <div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modal">
+
+      <!-- Modal header -->
+      <div class="modal-top">
+        <div>
+          <div class="modal-name" id="mName"></div>
+          <div class="modal-area" id="mArea"></div>
+        </div>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <!-- Modal body — filled by openModal() in script.js -->
+      <div class="modal-body" id="mBody"></div>
+
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    CricBox Hyderabad &nbsp;·&nbsp; Dummy data for learning purposes &nbsp;·&nbsp; Built with HTML, CSS &amp; JS
+  </footer>
+
+  <!-- Our script — loaded at the bottom so HTML is ready when JS runs -->
+  <script src="script.js"></script>
+
+</body>
+</html>
